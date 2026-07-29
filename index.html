@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLEIBOLL</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <h1 id="animated-title">VOLEIBOLL</h1>
+    <p>A energia, a paixão e os momentos marcantes do esporte</p>
+  </header>
+
+  <main class="gallery-container">
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/saque.png" alt="Corte no vôlei" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Ataque fulminante: jogadora realiza corte focado contra a defesa adversária.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/jogadores.png" alt="Treino de vôlei" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Atletas em ritmo intenso de treinamento e preparação física.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/Brasil.png" alt="Momento histórico vôlei" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Momento inesquecível da história do vôlei brasileiro.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/volei.png" alt="Passe lateral" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Levantador fazendo o passe preciso para o atacante na lateral.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/Brasil.png" alt="Bola de vôlei perto da rede" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Bola de vôlei posicionada rente à rede com iluminação horizontal dramática.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/comemoracao.png.jpg" alt="Comemoração do time" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Equipe unida vibrando e comemorando o ponto da vitória.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/bolaMao.pgn.jpg" alt="Time campeão do mundo" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">Seleção campeã do mundo reunida para a foto histórica pós-jogo.</h2>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="imagem/homens.png" alt="Crianças treinando vôlei" class="card-image">
+      <div class="card-content">
+        <h2 class="card-title">A nova geração: crianças treinando com dedicação para o campeonato.</h2>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="imageModal" onclick="closeModal()">
+    <span class="close-btn">&times;</span>
+    <img class="modal-img" id="modalImage" src="" alt="">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+
+  <footer>
+    <p>Siga-nos nas redes sociais</p>
+    <div class="social-links">
+      <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://www.x.com" target="_blank" aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

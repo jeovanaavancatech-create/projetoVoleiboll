@@ -1,0 +1,269 @@
+/* Importação da fonte Madelyn (certifique-se de ter o arquivo de fonte no projeto) */
+@font-face {
+  font-family: 'Madelyn';
+  src: url('madelyn.woff2') format('woff2'),
+       url('madelyn.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Reset básico e Fontes */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fundo: Bandeira do Brasil com Blur e Semitransparência */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 490"><rect width="700" height="490" fill="%23009b3a"/><polygon points="350,35 665,245 350,455 35,245" fill="%23fed100"/><circle cx="350" cy="245" r="122.5" fill="%23002776"/></svg>');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(12px); /* Efeito de desfoque */
+  opacity: 0.35;      /* Semitransparente */
+  pointer-events: none;
+}
+
+/* Cabeçalho e Título Animado */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+  overflow: hidden;
+}
+
+header h1 {
+  font-family: 'Madelyn', 'cursive', sans-serif; /* Fonte Madelyn aplicada */
+  font-size: 4.5rem;   /* Aumentado levemente pois fontes manuscritas parecem menores */
+  font-weight: normal; /* Fontes caligráficas costumam funcionar melhor sem peso 900 */
+  letter-spacing: 2px;
+  text-transform: none; /* Mantém maiúsculas/minúsculas naturais da caligrafia */
+  display: flex;
+  justify-content: center;
+}
+
+/* Cada letra dentro do H1: Amarelo com contorno verde */
+header h1 span {
+  font-family: inherit; /* Herda a fonte Madelyn do h1 */
+  display: inline-block;
+  opacity: 0;
+  color: #fed100; /* Cor amarela do Brasil */
+  -webkit-text-stroke: 1.5px #009b3a; /* Contorno ajustado para traços cursivos */
+  text-shadow: 0 4px 15px rgba(0, 155, 58, 0.6);
+}
+
+/* Animação 1: Entrada das letras (Vem da Esquerda girando suavemente) */
+.char-enter-left {
+  animation: enterFromLeft 0.8s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+/* Animação 2: Saída em Onda para a Direita */
+.char-wave-exit-right {
+  animation: waveExitRight 1s ease-in forwards !important;
+  animation-delay: var(--delay) !important;
+}
+
+/* Keyframes da Animação de Entrada */
+@keyframes enterFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-150px) rotate(-360deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* Keyframes da Saída em Onda para a Direita */
+@keyframes waveExitRight {
+  0% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(30px) translateY(-25px);
+  }
+  50% {
+    transform: translateX(100px) translateY(25px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw) translateY(0);
+  }
+}
+
+header p {
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Grid dos Cards (4 colunas x 2 linhas) */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Card Individual com fundo escuro translúcido para contraste */
+.card {
+  background-color: rgba(30, 41, 59, 0.9);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(4px);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(254, 209, 0, 0.3);
+}
+
+.card-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+/* Modal para Expandir Imagem */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.88);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-img {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.modal-caption {
+  margin-top: 1rem;
+  color: #ffffff;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Rodapé */
+footer {
+  margin-top: 4rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 1200px;
+}
+
+footer p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-links a {
+  color: #f8fafc;
+  font-size: 1.5rem;
+  width: 45px;
+  height: 45px;
+  background-color: rgba(30, 41, 59, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background-color: #fed100;
+  color: #009b3a;
+  transform: translateY(-4px);
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 992px) {
+  .gallery-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery-container {
+    grid-template-columns: 1fr;
+  }
+}
